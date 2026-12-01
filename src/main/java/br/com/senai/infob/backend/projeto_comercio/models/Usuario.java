@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 public class Usuario {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
     
     @Column (name="nome")
     private String nome;
@@ -25,16 +25,16 @@ public class Usuario {
     public Usuario() {
     }
     public Usuario(Integer id, String nome, String email, String senha) {
-        Id = id;
+        this.id = id;
         this.nome = nome;
         this.email = email;
         this.senha = senha;
     }
     public Integer getId() {
-        return Id;
+        return id;
     }
     public void setId(Integer id) {
-        Id = id;
+        this.id = id;
     }
     public String getNome() {
         return nome;
