@@ -26,8 +26,8 @@ public class UsuarioController {
     public String login(@RequestParam String email, @RequestParam String senha) {
         boolean logou = usuarioService.login(email, senha);
         if (logou) {
-            return "Login efetuado";
+            return "Credenciais Inválidas";
         }
-        return "Credenciais Inválidas";
+        return "Login efetuado";
     }
 }
