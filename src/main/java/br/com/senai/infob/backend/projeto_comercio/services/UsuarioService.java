@@ -1,9 +1,10 @@
 package br.com.senai.infob.backend.projeto_comercio.services;
 
-import br.com.senai.infob.backend.projeto_comercio.models.Usuario;
-import br.com.senai.infob.backend.projeto_comercio.repositories.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import br.com.senai.infob.backend.projeto_comercio.models.Usuario;
+import br.com.senai.infob.backend.projeto_comercio.repositories.UsuarioRepository;
 
 @Service 
 public class UsuarioService {
@@ -15,5 +16,13 @@ public class UsuarioService {
 
     public Usuario salvar(Usuario usuario) {
         return usuarioRepository.save(usuario);
+    }
+
+    public boolean login(String email, String password) {
+        Usuario usuario = usuarioRepository.findByEmail(email);
+        if (email == usuario.getEmail() && password == usuario.getSenha()) {
+            return true;
+        }
+        return false;
     }
 }
