@@ -23,7 +23,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public Usuario login(@RequestParam String email, @RequestParam String senha) {
+    public String login(@RequestParam String email, @RequestParam String senha) {
         boolean logou = usuarioService.login(email, senha);
         if (logou) {
             return "Login efetuado";
